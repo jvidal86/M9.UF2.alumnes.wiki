@@ -9,7 +9,7 @@
 El codi a executar en paral·lel va situat dins d'una classe que implementa la interficie `Runnable`, que només conté un mètode:
 
 ```java
-class WillRunCodeInParallel immplements Runnable {
+class WillRunCodeInParallel implements Runnable {
   @Overwrite
   void run() {
 }
