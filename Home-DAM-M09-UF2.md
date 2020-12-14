@@ -2,6 +2,7 @@ Welcome to the M9.UF2.alumnes wiki!
 # Processos
 
 # Threads
+  1. [Intro als Threads](https://github.com/jvidal86/M9.UF2.alumnes/wiki/Threads-en-Java)
 
 # Pràctiques
- 1. [Cracking MD5 passwords]()
+ 1. [Cracking MD5 passwords](https://github.com/jvidal86/M9.UF2.alumnes/wiki/Pr%C3%A0ctica:-Cracking-MD5-passwords)
