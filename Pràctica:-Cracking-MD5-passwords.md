@@ -11,8 +11,8 @@ La fortaleza del password es basa en 2 punts:
  
 Sabem per experiència que es recomana que els passwords continguin
 * lletres minúscules i majúscules
-* algun numero
-* algun simbol permès
+* algun número
+* algun símbol permès
 
 Per què? per incrementar el nombre de combinacions.
 
@@ -31,7 +31,7 @@ Doncs si cada combianció tardes, per exemple 1 s, implicaria que es tardaria **
 Com es pot veure les xifres son astronòmiques, intractables en escala humana.
 
 
-És un exemple de creixment exponencial (*viral*).
+És un exemple de *creixment exponencial* (*viral*).
 
 Una de les maneres d'atacar aquest problema és la realització de càlculs en **paral·lel**, a poder ser, de forma **massiva**.
 tot i això, la reducció de temps serà només *proporcional* al nombre de nodes (CPUs). (Nota: Els ordinadors quantics ja estant tractant aquest problema i resolent en temps humanament tractable)
@@ -73,7 +73,7 @@ Per abodar la complexitat de la pràctica, primer de tot resoldrem un sub-proble
 
 
 
-### Identificar els caràcters que poden formar una contrassenya
+### A. Identificar els caràcters que poden formar una contrassenya
 
 1. Consulta els caràcters que podràs utilitzar en el password. Per a això hem de mirar una taula de caràcters UTF-8.
 Mira la següent taula: https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8=dec
@@ -81,7 +81,7 @@ Mira la següent taula: https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8
 2. Identifica quins caràcters podrien formar part d'una contrassenya. (símbols, caràcters i xifres)
 3. Identifica el bloc de caràcters que pots utilitzar.
 
-### Codi inicial: 1 bucle i calcular temps de desencriptació
+### B. Codi inicial: 1 bucle i calcular temps de desencriptació
 
 Provarem un bucle simple, que recorri tots els caràcters possibles que s'han identificat en el pas anteriror.
 En java, haureu d'escollir el tipus de dades adequat per a treballar.
@@ -144,11 +144,12 @@ public class Main {
 }
 ```
 
-### Càlculs teòrics per veure com escala el problema
+### C. Càlculs teòrics per veure com escala el problema
 Un cop hagis obtingut el temps que triga en comprovar una combinació de, utilitzarem el WolframAlpha per a veure quant tardaria per diferents longituds de contrassenyes
 
 1. Obtenir el temps de crackeig d'una combinació (T)
-2. Provarem primer d'obtenir el temps per a 4 digits, o N son el nombre de digits possibles:
+2. Provarem primer d'obtenir el temps **teòric** per a 4 digits, o N son el nombre de digits possibles:
+        
         Entra a WolframAlpha: N^4 * T microseconds to hours
         
         
@@ -157,13 +158,68 @@ Un cop hagis obtingut el temps que triga en comprovar una combinació de, utilit
   
   
 
-### Ampliar el codi per a generar les combinacions de 4 caràcters
+### D. Ampliar el codi per a generar les combinacions de 4 caràcters
+
+Ara toca generar les combinacions per a 4 caràcters. Necessitarà 4 bucles embrincats (*nested*).
+
+Pots calcular el temps que tarda en generar totes les combinacions i 
+comprovar si el temps **real** d'execució correspon al **teòric** calculat en la secció anterior.
+
+### E. Paral·lelitzar el codi (Threads)
+
+Un cop tenim el codi per a un sol thread, es pot pensar en adaptar-lo per a ser executat en paral·lel utilitzant threads.
+
+```java
+class MD5CrackingThread extends Thread {
+    /**
+     * Initializes the range of UTF-8 simbols for the first password character,
+     * which is used to split the threads.
+     *
+     * @param start first character of the subset to test
+     * @param end last character of the subset to test
+     * @param password byte array with original password
+     */
+    MD5CrackingThread(char start, char end, byte[] password){
+        //TODO write initializacion
+        
+    }
+    /**
+     * Runs de brute-force algorithm for 4-symbol password
+     *  where the 1st symbol range is split over through the threads.
+     *
+     *  Time complexity is exponential. in 1 thread 16s for 94^4 combinations
+     */
+    @Override
+    public void run() {
+        
+        // First outer loop only runs from firs_cahr to last_char, a subset of the full UTF-8 chars
+        outerloop:
+        for(){ //partial range !!!
+            for(){ //full range
+                for(){ //full range
+                    for(){ //full range
+                        if( Arrays.equals(currentMD5, MD5_PWD) == true) {
+                            System.out.println("FOUND: " + (char)c1 + (char)c2 + (char)c3 + (char)c4);
+                            break outerloop; //exit ALL for loops
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 
 ## Entrega
 
 1. El codi funcionant, i ben escrit, polit, disseny descendent i ben comentat i documentat.
 
 2. Respondre a les qüestions teòriques planejades. Ben escrites i amb bona expressió.
+
+3. Demostra que el codi funciona
+
+4. Pots augmentar i crackejar un password més llarg? Coincideix el temps d'execució teoric amb el real?
 
 ## Informació Adicional
 
