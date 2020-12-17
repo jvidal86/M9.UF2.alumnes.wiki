@@ -152,8 +152,8 @@ Un cop hagis obtingut el temps que triga en comprovar una combinació de, utilit
         Entra a WolframAlpha: N^4 * T microseconds to hours
         
         
-        
-        <img src="wolframAlpha_MD5_crack.png" width="200"/>
+       
+![wolframAlpha](https://github.com/jvidal86/M9.UF2.alumnes/blob/master/wolframAlpha_MD5_crack.png)
   
   
 
