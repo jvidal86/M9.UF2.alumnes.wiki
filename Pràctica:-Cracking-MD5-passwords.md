@@ -41,7 +41,22 @@ Però, com a primera aproximació a la tècnica, utilitzarem *threads*.
 
 En aquesta pràctica s'implementarà un programa utilitzant fils.
 
+## Descripció de la implementació
 
+* EL programa per a craquejar passwords seguirà les següents pautes:
+
+1. L'usuari ha de proveïr un password **original**, o de prova, que serà encriptat en MD5. 
+   Aquest resultat encriptat representa el password que el hacker ha obtingut d'una base de dades i pretèn **desencriptar** per tal d'obtenir el password original.
+   
+   | psw original | MD5 |
+   |--------------|-----|
+   |1234 | |
+   
+ 2. EL programa ha de realitzar el càlculs en paral·lel, utilitzant *Threads*.
+ 
+ 3. Quan un thread trobi la solució, es pot aturar el programa de manera manual. 
+   No cal realitzar cap mena d'optimització per aturar la resta de threads.
+   
 ## Requeriments de la implementació
 
 * Utilitzar un nombre fix de threads: 4.
@@ -49,6 +64,107 @@ En aquesta pràctica s'implementarà un programa utilitzant fils.
 * La distribució de la càrrega de treball entre threads es fa dividint la primera lletra del password.
    * per exemple: amb 4 threads, el 1r thread va de la a-f, el 2n thread de g-m , i així successivament.
 
-## Informació
+## Desenvolupament de la pràctica
+
+Per abodar la complexitat de la pràctica, primer de tot resoldrem un sub-problema més senzill:
+ * Identificar quins caràcters inclòure 
+ * generar totes les combinacions d'un caràcter
+ * calcular el temps que triga cada operació de desencriptació i comprovació amb el password original
+
+
+
+### Identificar els caràcters que poden formar una contrassenya
+
+1. Consulta els caràcters que podràs utilitzar en el password. Per a això hem de mirar una taula de caràcters UTF-8.
+Mira la següent taula: https://www.utf8-chartable.de/unicode-utf8-table.pl?utf8=dec
+
+2. Identifica quins caràcters podrien formar part d'una contrassenya. (símbols, caràcters i xifres)
+3. Identifica el bloc de caràcters que pots utilitzar.
+
+### Codi inicial: 1 bucle i calcular temps de desencriptació
+
+Provarem un bucle simple, que recorri tots els caràcters possibles que s'han identificat en el pas anteriror.
+En java, haureu d'escollir el tipus de dades adequat per a treballar.
+
+Aprofitarem per a calcular el temps que triga en realitzar la comprovació de si la contrassenya proposada i encriptada en MD5, coincideix amb la original encriptada.
+
+Un esquelet de codi inicial seria com el següent (falten algunes peces de codi):
+
+ ```java
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+
+public class Main {
+
+    public static final byte START = ; //TODO primer caràcter
+    public static final byte END = ; //TODO últim caràcter
+
+    public static void main(String[] args) throws NoSuchAlgorithmException {
+        //Contrassenya original
+        byte [] psd = {'2','2','2','3'};
+
+        //Contrassenya original encriptada en MD5
+        MessageDigest md = ;//TODO obtenir la instància de encriptació en MD5
+        byte[] psd_MD5  = md.digest(psd);
+
+        // Inici del bucle per generar totes les combinacions
+        // inicialment només 1 caracter igual a les 4 posicions
+        byte[] psd_prova = new byte[4];
+        byte[] res;
+
+        //Inici del cronometratge de totes les combinacions
+        long start = System.; //TODO mesurar el temps en nanosegons
+
+        for (byte c = START; c < END; c++) {
+            psd_prova[0] = c; // repeteix el mateix caracter a les 4 posicions
+            psd_prova[1] = c;
+            psd_prova[2] = c;
+            psd_prova[3] = c;
+
+            //Comprovar si hem trobar la contrassenya original
+            //Ara en aquesta prova NO es trobarà!!!
+            res = md.digest(psd_prova);
+
+            if(Arrays.equals( , ) ){ //comparar arrays
+                System.out.println("trobat: " + Arrays.toString(psd_prova));
+            }
+        }
+
+        //Fi del cronometatge
+        long end = System.; //TODO
+
+        //El temps d'una operació es el temps total / nombre de caracters provats
+        //Temps en microsegons per a que sigui més llegible
+        System.out.printf("Temps de crackeig: %d us \n", (end-start)/ 1_000 );
+        System.out.printf("Temps de crackeig una combinació: %f us \n", ((double)(end-start))/(END-START+1)/1_000);
+
+        System.exit(0); //Sortida OK
+    }
+}
+```
+
+### Càlculs teòrics per veure com escala el problema
+Un cop hagis obtingut el temps que triga en comprovar una combinació de, utilitzarem el WolframAlpha per a veure quant tardaria per diferents longituds de contrassenyes
+
+1. Obtenir el temps de crackeig d'una combinació (T)
+2. Provarem primer d'obtenir el temps per a 4 digits, o N son el nombre de digits possibles:
+        Entra a WolframAlpha: N^4 * T microseconds to hours
+        
+        
+        
+        <img src="wolframAlpha_MD5_crack.png" alt="drawing" width="200"/>
+  
+  
+
+### Ampliar el codi per a generar les combinacions de 4 caràcters
+
+## Entrega
+
+1. El codi funcionant, i ben escrit, polit, disseny descendent i ben comentat i documentat.
+
+2. Respondre a les qüestions teòriques planejades. Ben escrites i amb bona expressió.
+
+## Informació Adicional
 
 [Password cracking](https://en.wikipedia.org/wiki/Password_cracking)
