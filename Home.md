@@ -8,4 +8,4 @@ Welcome to the M9.UF2.alumnes wiki!
 
 # Pràctiques
  1. [Cracking MD5 passwords](https://github.com/jvidal86/M9.UF2.alumnes/wiki/Pr%C3%A0ctica:-Cracking-MD5-passwords)
- 2. [Suma d'un Vector en Paral·lel]()
+ 2. [Suma d'un Vector en Paral·lel](https://github.com/jvidal86/M9.UF2.alumnes/wiki/Pr%C3%A0ctica:-Suma-Vector-en-Paral%C2%B7lel)
