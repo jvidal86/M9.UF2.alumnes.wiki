@@ -153,7 +153,7 @@ Un cop hagis obtingut el temps que triga en comprovar una combinació de, utilit
         
         
        
-![wolframAlpha](https://github.com/jvidal86/M9.UF2.alumnes/blob/master/wolframAlpha_MD5_crack.png)
+![wolframAlpha](https://github.com/jvidal86/M9.UF2.alumnes/blob/master/wolframAlpha_md5_resized.png)
   
   
 
